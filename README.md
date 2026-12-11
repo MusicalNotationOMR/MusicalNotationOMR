@@ -35,3 +35,16 @@ pip install -r requirements.txt
 uvicorn omr_server:app --port 8000   # terminal 1
 npm install && npm run dev           # terminal 2
 ```
+
+## Reproducing the main results
+
+| What | Where / how |
+|---|---|
+| CRNN vs. geometry benchmark (500 held-out Camera-PrIMuS pieces) | Results in `benchmarks/primus_crnn.md` and `benchmarks/primus_crnn.json`, `benchmarks/primus_geometry.json`. Regenerate with `modal run tools/modal_train.py::eval_only` (needs a Modal account; about $0.15 of CPU time) |
+| Validation split (2,734 supported lines) | `benchmarks/primus_crnn_val.json` |
+| Earlier 30-line geometry vs. homr comparison | `benchmarks/results.md`, `benchmarks/homr/` (old position-based scorer) |
+| CRNN training and integration metrics | `TRAINING_RUNBOOK.md`, `runs/crnn/metrics.json` |
+| Unit and system tests | `python run_tests.py` (backend), `npm test` (frontend playback) |
+| Dataset-leakage audit and red-team checks (A3) | [TODO: path to the audit and red-team scripts] |
+
+The December 2, 2026 snapshot (commit 3dc848e) is the version evaluated in the paper.
